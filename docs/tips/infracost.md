@@ -147,7 +147,7 @@ need cost-difference comments and Cost Guardrail status checks.
 
 Cost estimation is not part of `make ci-test`, because it requires the Infracost
 credential. The `test` workflow covers credential-free static analysis
-(`terraform fmt`, `terraform validate`, TFLint, Trivy, and actionlint), and the
+(`terraform fmt`, `terraform validate`, TFLint, Trivy, and actionlint) and mock tests, and the
 `infracost` workflow covers cost review.
 
 For local diagnostics, run:

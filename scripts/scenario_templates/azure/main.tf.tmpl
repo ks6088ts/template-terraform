@@ -1,0 +1,17 @@
+module "random_string" {
+  source = "../../modules/common/random_string"
+}
+
+locals {
+  resource_suffix = module.random_string.result
+  # @@TODO@@: Lower 78 to the strictest name limit among the resources, minus prefixes and the 9-character suffix.
+  resource_name = "${trim(substr(var.name, 0, 78), "-")}-${local.resource_suffix}"
+}
+
+module "resource_group" {
+  source = "../../modules/azure/resource_group"
+
+  name     = local.resource_name
+  location = var.location
+  tags     = var.tags
+}

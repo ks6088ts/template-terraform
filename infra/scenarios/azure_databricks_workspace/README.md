@@ -236,9 +236,9 @@ terraform -chdir=infra/modules/azure/databricks_workspace test
 Tests cover defaults, custom inputs, name length boundaries, SKU validation, public
 workspace access with no public node IPs, managed resource groups, and exact output URLs.
 
-The existing [test workflow](../../../.github/workflows/test.yml) includes this scenario
-in `test-azure`. It runs scenario fmt/validate/mock tests and a real AzureRM plan,
-then runs module fmt/validate/mock tests. It reuses the `dev` environment and existing
+In the [test workflow](../../../.github/workflows/test.yml), the `offline` job runs the
+scenario and module fmt/validate/mock tests, and the `live-azure` job runs a real
+AzureRM plan. The plan uses the `dev` environment and the existing
 `ARM_CLIENT_ID`, `ARM_SUBSCRIPTION_ID`, `ARM_TENANT_ID`, and `ARM_USE_OIDC` secrets.
 No apply/destroy is performed by these tests.
 

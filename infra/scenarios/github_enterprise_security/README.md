@@ -96,11 +96,8 @@ The tests use a mock GitHub provider and `command = plan`.
 They need no credentials and make no GitHub API calls.
 
 ```bash
-export TF_DATA_DIR=$(mktemp -d)
-terraform -chdir=infra/scenarios/github_enterprise_security init -backend=false -lockfile=readonly -input=false
-terraform -chdir=infra/scenarios/github_enterprise_security validate
-terraform -chdir=infra/scenarios/github_enterprise_security test
+make check SCENARIO=github_enterprise_security
 ```
 
-The `test-github-mock` job in [CI](../../../.github/workflows/test.yml) runs the same checks.
-This scenario is not part of the live `test-github` job because it needs enterprise owner rights.
+The `offline` job in [CI](../../../.github/workflows/test.yml) runs the same checks.
+This scenario is not part of the `live-github` job because it needs enterprise owner rights.

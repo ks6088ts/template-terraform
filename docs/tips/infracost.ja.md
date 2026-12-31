@@ -130,7 +130,7 @@ workflow の出力は情報提供のみです。Actions のログへ試算コス
 のステータスチェックが必要な場合は、Infracost GitHub App または専用の diff 連携を使用してください。
 
 コスト見積もりは Infracost の認証情報を必要とするため、`make ci-test` には含めていません。認証不要の
-静的解析（`terraform fmt`、`terraform validate`、TFLint、Trivy、actionlint）は `test` workflow が、
+静的解析（`terraform fmt`、`terraform validate`、TFLint、Trivy、actionlint）と mock テストは `test` workflow が、
 コストレビューは `infracost` workflow が担当します。
 
 ローカル環境を診断するには、次のコマンドを実行します。

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Offline contract checks for _common.sh; no Azure account or network required.
 set -eu
-. "$(CDPATH= cd "$(dirname "$0")" && pwd)/_common.sh"
+. "$(CDPATH= cd "$(dirname "$0")" && pwd)/../_common.sh"
 
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 equal() { [ "$1" = "$2" ] || fail "$3 (expected $1, got $2)"; }

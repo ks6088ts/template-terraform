@@ -1,7 +1,7 @@
 ---
 title: Documentation
 description: Entry point for shared Terraform guidance and deployable scenarios
-ms.date: 2026-10-04
+ms.date: 2026-12-31
 ms.topic: overview
 ---
 
@@ -31,7 +31,9 @@ validation, and post-deployment operations.
 See the [repository README](../README.md) for all Azure, AWS, Google Cloud,
 GitHub, and provider-independent scenarios.
 
-## GitHub Copilot Agent Skills
+## Coding agents
+
+[AGENTS.md](../AGENTS.md) defines the design rules for modules, scenarios, tests, and CI.
 
 In VS Code agent mode, describe the task or invoke a skill directly:
 

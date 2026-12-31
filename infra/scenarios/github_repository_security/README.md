@@ -267,12 +267,8 @@ The scenario and module tests use a mock GitHub provider and `command = plan`.
 They need no credentials and make no GitHub API calls.
 
 ```bash
-export TF_DATA_DIR=$(mktemp -d)
-terraform -chdir=infra/scenarios/github_repository_security init -backend=false -lockfile=readonly -input=false
-terraform -chdir=infra/scenarios/github_repository_security validate
-terraform -chdir=infra/scenarios/github_repository_security test
+make check SCENARIO=github_repository_security
 ```
 
-The `test-github-mock` job in [CI](../../../.github/workflows/test.yml) runs the same
-checks and the `repository` and `repository_ruleset` module tests.
-This scenario is not part of the live `test-github` job because it creates repositories.
+The `offline` job in [CI](../../../.github/workflows/test.yml) runs the same checks.
+This scenario is not part of the `live-github` job because it creates repositories.

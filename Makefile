@@ -13,16 +13,21 @@ TENANT_ID ?= $(shell az account show --query tenantId --output tsv)
 # Resolve it automatically only for Azure scenarios so unrelated targets do not
 # require an authenticated Azure CLI session.
 ifneq ($(filter azure_%,$(SCENARIO)),)
+ifeq ($(filter new-scenario lock conventions check,$(MAKECMDGOALS)),)
 export ARM_SUBSCRIPTION_ID ?= $(SUBSCRIPTION_ID)
+endif
 endif
 
 # Terraform
 SCENARIO ?= hello_world
 SCENARIO_DIR ?= infra/scenarios/$(SCENARIO)
-SCENARIO_DIR_LIST ?= $(shell find infra/scenarios -maxdepth 1 -mindepth 1 -type d -print)
 TERRAFORM ?= terraform -chdir="$(SCENARIO_DIR)"
 TERRAFORM_LOCK_FILE_LIST ?= $(shell git ls-files 'infra/**/.terraform.lock.hcl')
 TERRAFORM_ROOT_DIR_LIST ?= $(sort $(patsubst %/,%,$(dir $(TERRAFORM_LOCK_FILE_LIST))))
+
+# Offline checks cover everything unless SCENARIO or PROVIDER narrows them.
+PROVIDER ?=
+CHECK_ARGS ?= $(if $(PROVIDER),--group $(PROVIDER),$(if $(filter file,$(origin SCENARIO)),,--scenario $(SCENARIO)))
 
 # Infracost
 INFRACOST_ARGS ?=
@@ -48,7 +53,7 @@ info-azure: ## show information about Azure
 .PHONY: install-deps-dev
 install-deps-dev: ## install dependencies for development
 	@missing=0; \
-	for tool in terraform tfupdate curl jq az gh tflint trivy infracost actionlint; do \
+	for tool in terraform tfupdate curl jq az gh tflint trivy infracost actionlint python3; do \
 		if ! command -v "$$tool" >/dev/null 2>&1; then \
 			echo "$$tool is not installed."; \
 			missing=1; \
@@ -90,8 +95,7 @@ lint:
 tflint:
 	@command -v tflint >/dev/null 2>&1 || { echo "tflint is not installed."; exit 1; }
 	@echo "Running tflint..."
-	@tflint --init
-	@tflint --recursive
+	@tflint --recursive --config="$(CURDIR)/.tflint.hcl"
 
 .PHONY: trivy
 trivy:
@@ -126,15 +130,29 @@ cost: ## estimate monthly cost with Infracost
 test: init ## test codes
 	$(TERRAFORM) test
 
-.PHONY: _ci-test-base
-_ci-test-base: clean init lint test plan
+.PHONY: new-scenario
+new-scenario: ## create a scenario from the templates (SCENARIO=<provider>_<purpose>)
+	@python3 scripts/scenario.py new "$(SCENARIO)"
+
+.PHONY: lock
+lock: ## refresh the lock file of SCENARIO after changing its providers
+	@python3 scripts/scenario.py lock "$(SCENARIO)"
+
+.PHONY: conventions
+conventions: ## check the repository conventions in AGENTS.md
+	@python3 scripts/scenario.py lint
+
+.PHONY: check
+check: ## validate and mock-test without credentials (SCENARIO=... or PROVIDER=... to narrow)
+	@python3 scripts/scenario.py check $(CHECK_ARGS)
+
+.PHONY: test-scripts
+test-scripts: ## test the repository scripts
+	sh scripts/tests/test_update.sh
+	python3 -B -m unittest discover -s scripts/tests
 
 .PHONY: ci-test
-ci-test: tflint trivy actionlint ## ci test
-	@for dir in $(SCENARIO_DIR_LIST) ; do \
-		echo "Test: $$dir" ; \
-		make _ci-test-base SCENARIO=$$(basename $$dir) || exit 1 ; \
-	done
+ci-test: conventions tflint trivy actionlint test-scripts check ## run every CI check that needs no credentials
 
 .PHONY: deploy
 deploy: init ## deploy resources

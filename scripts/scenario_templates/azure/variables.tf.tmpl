@@ -1,0 +1,27 @@
+variable "name" {
+  description = "Base name for resources"
+  type        = string
+  default     = "@@BASE_NAME@@"
+
+  validation {
+    condition     = can(regex("^[a-z0-9][a-z0-9-]*[a-z0-9]$", var.name))
+    error_message = "name must contain lowercase letters, digits, or hyphens and start and end with a letter or digit."
+  }
+}
+
+variable "location" {
+  description = "Azure region for resources"
+  type        = string
+  default     = "japaneast"
+}
+
+variable "tags" {
+  description = "Tags to apply to resources"
+  type        = map(string)
+  default = {
+    scenario        = "@@NAME@@"
+    owner           = "ks6088ts"
+    SecurityControl = "Ignore"
+    CostControl     = "Ignore"
+  }
+}

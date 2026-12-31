@@ -1,7 +1,7 @@
 ---
 title: Terraform ワークフロー
 description: GNU Make または Terraform CLI を使用してリポジトリのシナリオを実行する
-ms.date: 2026-10-11
+ms.date: 2026-12-31
 ms.topic: how-to
 ---
 
@@ -80,7 +80,7 @@ make install-deps-dev
 ```
 
 このコマンドは `terraform`、`tfupdate`、`curl`、`jq`、`az`、`gh`、`tflint`、
-`trivy`、`infracost`、`actionlint` の存在を確認します。不足を報告して失敗しますが、インストールは
+`trivy`、`infracost`、`actionlint`、`python3` の存在を確認します。不足を報告して失敗しますが、インストールは
 行いません。これらすべてが、個々のシナリオのデプロイに必要なわけではありません。
 シナリオ固有の追加条件は各 README の「前提条件」を優先してください。
 
@@ -110,6 +110,33 @@ make lint SCENARIO="$SCENARIO"
 make test SCENARIO="$SCENARIO"
 make fix SCENARIO="$SCENARIO"
 ```
+
+## 認証なしの検証
+
+`make check` は `terraform fmt`、`terraform validate`、mock テスト、オフラインのスクリプトテストを実行します。
+資格情報を使わず一時的な複製の中で動くため、手元の `backend.tf`、ステート、変数ファイル、`.terraform/` を
+読み取ることも変更することもありません。
+
+```bash
+make check SCENARIO="$SCENARIO"   # 1 つのシナリオと、使用するモジュール
+make check PROVIDER=azure         # 1 つのプロバイダーの全シナリオと全モジュール
+make check                        # すべて
+make ci-test                      # CI の検査のうち、資格情報が不要なものすべて
+```
+
+Python 3.9 以降が必要です。プロバイダーは `TF_PLUGIN_CACHE_DIR`（既定値は `~/.terraform.d/plugin-cache`）に
+一度だけダウンロードします。全件の実行では数 GB の空き容量が必要です。検証の成功はデプロイの成功を
+保証しません。実環境に対する plan を確認してください。
+
+## シナリオの作成
+
+```bash
+make new-scenario SCENARIO=azure_example
+```
+
+Terraform ファイル、mock テスト、英日の README、一覧の行、ロックファイル、CI の宣言を生成します。
+`TODO(new-scenario)` をすべて解消するまで `make conventions` は失敗します。`versions.tf` のプロバイダーを
+変更したら `make lock SCENARIO=azure_example` を実行します。設計ルールは [AGENTS.md](../../AGENTS.md) を参照してください。
 
 ## Terraform プロバイダーの更新
 
@@ -248,6 +275,5 @@ Azure Preflight Validation は有効にしません。
 分離された評価やリポジトリのテストにはローカルステートを使用します。共有または永続的なステートには、
 [Azure Blob Storage バックエンドガイド](azure-blob-backend.ja.md)に従ってください。
 
-プロバイダー制約を変更するときは、対応する追跡対象のロックファイルも同じ変更内で更新します。
-Google プロバイダー 8 には破壊的変更があるため、最新の 7 系（`7.46.1`）に留めています。
-メジャーバージョンを採用する前に、OIDC シナリオへの影響を個別に確認してください。
+プロバイダー制約を変更するときは、`make lock SCENARIO="$SCENARIO"` で
+対応する追跡対象のロックファイルも同じ変更内で更新します。

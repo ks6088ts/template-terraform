@@ -301,11 +301,8 @@ apply 前に plan を確認してください。
 資格情報は不要で、GitHub API を呼び出しません。
 
 ```bash
-export TF_DATA_DIR=$(mktemp -d)
-terraform -chdir=infra/scenarios/github_organization_security init -backend=false -lockfile=readonly -input=false
-terraform -chdir=infra/scenarios/github_organization_security validate
-terraform -chdir=infra/scenarios/github_organization_security test
+make check SCENARIO=github_organization_security
 ```
 
-[CI](../../../.github/workflows/test.yml) の `test-github-mock` job は同じ確認を実行します。
-このシナリオは Organization オーナーの権限が必要なため、実 API を使う `test-github` job には含めていません。
+[CI](../../../.github/workflows/test.yml) の `offline` job は同じ確認を実行します。
+このシナリオは Organization オーナーの権限が必要なため、実 API を使う `live-github` job には含めていません。
