@@ -195,12 +195,12 @@ with the same format; the real API plan checks the selected account.
 The Cloudflare jobs in [test.yml](../../../.github/workflows/test.yml) separate
 mock validation from real API access:
 
-- `test-cloudflare-mock`: initializes with `-backend=false`, checks formatting,
-  validates, and runs the scenario and module mock tests. No Cloudflare Secrets or
-  GitHub Environment `dev` approval are needed.
-- `test-cloudflare`: runs after the mock job, uses GitHub Environment `dev`, and
-  runs `make init lint plan` against the real API. Credentials are exposed only to
-  the credential-check and plan step. It does not run apply or destroy.
+- `offline`: checks formatting, validates, and runs the scenario and module mock
+  tests with `make check`. No Cloudflare Secrets or GitHub Environment `dev`
+  approval are needed.
+- `live-cloudflare`: uses GitHub Environment `dev` and runs `make init plan`
+  against the real API. Credentials are exposed only to the credential-check and
+  plan step. It does not run apply or destroy.
 
 Configure these environment Secrets before running the real API job:
 

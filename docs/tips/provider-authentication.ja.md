@@ -149,7 +149,7 @@ export GITHUB_TOKEN=$(gh auth token)
 `GITHUB_TOKEN` は必ず設定してください。トークンがない場合、プロバイダーは GitHub API に匿名でアクセスします。
 匿名アクセスのレート制限は IP アドレス単位で共有され、上限は低めです。上限を超えるとプロバイダーは
 制限がリセットされるまで待機するため、`terraform plan` が最大 1 時間止まったように見えます。
-[CI](../../.github/workflows/test.yml) の `test-github` job は `dev` Environment の Secret `GH_PAT` を使い、
+[CI](../../.github/workflows/test.yml) の `live-github` job は `dev` Environment の Secret `GH_PAT` を使い、
 未設定の場合はワークフローの組み込みトークンを使います。
 
 ## 自動化

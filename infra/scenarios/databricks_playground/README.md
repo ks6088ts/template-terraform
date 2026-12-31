@@ -279,8 +279,8 @@ and removes temporary data on exit. The fixture tests live outside the default
 test directory and are selected only by this runner; the dummy token is not a
 real credential and is never used with the Azure workspace.
 
-The [test workflow](../../../.github/workflows/test.yml) includes
-`test-databricks-mock` for both native mock and local API fixture tests. No Azure
+The `offline` job in the [test workflow](../../../.github/workflows/test.yml) runs
+both the native mock and local API fixture tests. No Azure
 login, environment approval, Secrets, real-workspace API calls, apply, or destroy
 are used. Passing these tests does not prove real Azure CLI authentication,
 workspace connectivity, or actual permissions. The fixture tests explicitly disable

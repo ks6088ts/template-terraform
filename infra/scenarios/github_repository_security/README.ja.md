@@ -264,12 +264,8 @@ done
 資格情報は不要で、GitHub API を呼び出しません。
 
 ```bash
-export TF_DATA_DIR=$(mktemp -d)
-terraform -chdir=infra/scenarios/github_repository_security init -backend=false -lockfile=readonly -input=false
-terraform -chdir=infra/scenarios/github_repository_security validate
-terraform -chdir=infra/scenarios/github_repository_security test
+make check SCENARIO=github_repository_security
 ```
 
-[CI](../../../.github/workflows/test.yml) の `test-github-mock` job は同じ確認と、
-`repository` および `repository_ruleset` モジュールのテストを実行します。
-このシナリオはリポジトリを作成するため、実 API を使う `test-github` job には含めていません。
+[CI](../../../.github/workflows/test.yml) の `offline` job は同じ確認を実行します。
+このシナリオはリポジトリを作成するため、実 API を使う `live-github` job には含めていません。

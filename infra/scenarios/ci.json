@@ -1,0 +1,80 @@
+{
+  "aws_github_oidc": {
+    "live": true
+  },
+  "azure_apim_playground": {
+    "live": true
+  },
+  "azure_container_apps": {
+    "live": true
+  },
+  "azure_cosmosdb_playground": {
+    "live": true
+  },
+  "azure_databricks_workspace": {
+    "live": true
+  },
+  "azure_datastore": {
+    "live": true
+  },
+  "azure_functions_flex_consumption": {
+    "live": true
+  },
+  "azure_github_oidc": {
+    "live": false,
+    "reason": "Reading Microsoft Graph service principals needs permissions the CI identity does not have."
+  },
+  "azure_hub_spoke": {
+    "live": true
+  },
+  "azure_inclusive_ai_labs": {
+    "live": true
+  },
+  "azure_kubernetes_playground": {
+    "live": true
+  },
+  "azure_messaging": {
+    "live": true
+  },
+  "azure_microsoft_foundry": {
+    "live": true
+  },
+  "azure_observability": {
+    "live": true
+  },
+  "azure_postgresql": {
+    "live": true
+  },
+  "azure_terraform_backend": {
+    "live": true
+  },
+  "cloudflare_playground": {
+    "live": true
+  },
+  "databricks_playground": {
+    "live": false,
+    "reason": "Needs an existing Databricks workspace."
+  },
+  "github_enterprise_security": {
+    "live": false,
+    "reason": "Needs an enterprise owner token."
+  },
+  "github_organization_security": {
+    "live": false,
+    "reason": "Needs an organization owner token."
+  },
+  "github_repository_security": {
+    "live": false,
+    "reason": "Needs an administrator token for the target repositories."
+  },
+  "github_secrets": {
+    "live": true
+  },
+  "google_github_oidc": {
+    "live": true
+  },
+  "hello_world": {
+    "live": false,
+    "reason": "Uses only the random provider, so the mock tests cover everything a plan would."
+  }
+}

@@ -4,13 +4,6 @@
 
 module "random_string" {
   source = "../../modules/common/random_string"
-
-  length      = 8
-  min_numeric = 0
-  numeric     = true
-  special     = false
-  lower       = true
-  upper       = false
 }
 
 locals {

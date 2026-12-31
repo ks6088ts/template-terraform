@@ -14,6 +14,7 @@ output "tenant_id" {
 }
 
 output "service_principal_password" {
-  value     = azuread_service_principal_password.this.value
-  sensitive = true
+  description = "Generated service principal password"
+  value       = azuread_service_principal_password.this.value
+  sensitive   = true
 }

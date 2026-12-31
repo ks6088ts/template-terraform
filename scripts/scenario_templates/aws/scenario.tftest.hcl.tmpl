@@ -1,0 +1,6 @@
+mock_provider "aws" {}
+
+# @@TODO@@: Assert the behavior that matters: names, opt-in features, and validation.
+run "plans_with_defaults" {
+  command = plan
+}

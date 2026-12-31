@@ -11,6 +11,10 @@
       "tflint": "0.64.0"
     },
     "ghcr.io/dhoeric/features/trivy:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "os-provided",
+      "installTools": false
+    },
     // Community-maintained feature; the version is pinned for reproducible builds.
     "ghcr.io/devcontainers-extra/features/infracost:1": {
       "version": "2.16.3"

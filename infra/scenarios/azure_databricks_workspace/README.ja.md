@@ -227,11 +227,10 @@ terraform -chdir=infra/modules/azure/databricks_workspace test
 既定値、入力変更、名前の長さの境界値、SKU 検証、Workspace の公開アクセスとノードの Public IP 無効化、
 Managed Resource Group、接続先 URL の正確な出力をテストします。
 
-既存の [test workflow](../../../.github/workflows/test.yml) の `test-azure` にシナリオを追加しています。
-シナリオの fmt・validate・mock テストと実 AzureRM の plan を実行し、
-続いてモジュールの fmt・validate・mock テストを実行します。
-`dev` environment と既存の `ARM_CLIENT_ID`、`ARM_SUBSCRIPTION_ID`、`ARM_TENANT_ID`、
-`ARM_USE_OIDC` secrets を再利用します。これらのテストで apply・destroy は実行しません。
+[test workflow](../../../.github/workflows/test.yml) の `offline` job がシナリオとモジュールの
+fmt・validate・mock テストを、`live-azure` job が実 AzureRM の plan を実行します。
+plan は `dev` environment と既存の `ARM_CLIENT_ID`、`ARM_SUBSCRIPTION_ID`、`ARM_TENANT_ID`、
+`ARM_USE_OIDC` secrets を使用します。これらのテストで apply・destroy は実行しません。
 
 実 plan のための provider 初期化で Resource Provider が登録される場合があります。
 CI 実行主体に登録権限を付与するか、管理者が事前登録してください。

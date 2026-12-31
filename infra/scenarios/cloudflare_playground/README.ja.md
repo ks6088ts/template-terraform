@@ -188,11 +188,10 @@ ID・名前の出力、別 Account の選択、datasource の ID 不一致の拒
 [test.yml](../../../.github/workflows/test.yml) の Cloudflare job は、
 mock の検証と実 API へのアクセスを分離しています。
 
-- `test-cloudflare-mock`: `-backend=false` で初期化し、書式チェック、validate、
-  シナリオとモジュールの mock テストを実行します。Cloudflare Secrets や
+- `offline`: `make check` で書式チェック、validate、シナリオとモジュールの
+  mock テストを実行します。Cloudflare Secrets や
   GitHub Environment `dev` の承認は不要です。
-- `test-cloudflare`: mock job の成功後に GitHub Environment `dev` を使用し、
-  `make init lint plan` で実 API を参照します。資格情報は資格情報チェックと plan の
+- `live-cloudflare`: GitHub Environment `dev` を使用し、`make init plan` で実 API を参照します。資格情報は資格情報チェックと plan の
   step にだけ渡します。apply / destroy は行いません。
 
 実 API の job の実行前に、次の Environment Secrets を設定してください。

@@ -1,7 +1,7 @@
 ---
 title: Terraform Workflow
 description: Run repository scenarios with GNU Make or the Terraform CLI
-ms.date: 2026-10-11
+ms.date: 2026-12-31
 ms.topic: how-to
 ---
 
@@ -87,7 +87,7 @@ make install-deps-dev
 ```
 
 This command checks for `terraform`, `tfupdate`, `curl`, `jq`, `az`, `gh`,
-`tflint`, `trivy`, `infracost`, and `actionlint`. It reports missing tools and
+`tflint`, `trivy`, `infracost`, `actionlint`, and `python3`. It reports missing tools and
 fails, but does not install them.
 Not all of these tools are required to deploy an individual scenario.
 Follow the scenario README's prerequisites for additional scenario-specific
@@ -119,6 +119,36 @@ make lint SCENARIO="$SCENARIO"
 make test SCENARIO="$SCENARIO"
 make fix SCENARIO="$SCENARIO"
 ```
+
+## Validate without credentials
+
+`make check` runs `terraform fmt`, `terraform validate`, the mock tests, and the
+offline script tests. It works in a temporary copy without credentials, so it
+never reads or changes your `backend.tf`, state, variable files, or `.terraform/`.
+
+```bash
+make check SCENARIO="$SCENARIO"   # one scenario and the modules it uses
+make check PROVIDER=azure         # every scenario and module of one provider
+make check                        # everything
+make ci-test                      # every CI check that needs no credentials
+```
+
+It requires Python 3.9 or later. Providers are downloaded once into
+`TF_PLUGIN_CACHE_DIR`, which defaults to `~/.terraform.d/plugin-cache`. A full run
+needs several gigabytes there. A passing check does not prove that a deployment
+succeeds; review a plan against the real environment.
+
+## Create a scenario
+
+```bash
+make new-scenario SCENARIO=azure_example
+```
+
+This creates the Terraform files, a mock test, both READMEs, the catalog rows, the
+lock file, and the CI declaration. `make conventions` fails until every
+`TODO(new-scenario)` marker is resolved. After changing the providers in
+`versions.tf`, run `make lock SCENARIO=azure_example`. See
+[AGENTS.md](../../AGENTS.md) for the design rules.
 
 ## Update Terraform providers
 
@@ -266,6 +296,4 @@ local state for isolated evaluation and repository tests. For shared or durable
 state, follow the [Azure Blob Storage backend guide](azure-blob-backend.md).
 
 When changing provider constraints, update the corresponding tracked lock files
-in the same change. The Google provider remains on the latest 7.x release
-(`7.46.1`) because Google provider 8 contains breaking changes; the OIDC
-scenario should be reviewed separately before that major version is adopted.
+in the same change with `make lock SCENARIO="$SCENARIO"`.

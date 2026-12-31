@@ -1,13 +1,13 @@
 variable "length" {
   description = "The length of the random string"
   type        = number
-  default     = 5
+  default     = 8
 }
 
 variable "min_numeric" {
   description = "Minimum number of numeric characters in the result"
   type        = number
-  default     = 5
+  default     = 0
 }
 
 variable "numeric" {

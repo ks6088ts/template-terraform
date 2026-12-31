@@ -1,7 +1,7 @@
 ---
 title: ドキュメント
 description: 共通の Terraform ガイダンスとデプロイ可能なシナリオのエントリーポイント
-ms.date: 2026-10-04
+ms.date: 2026-12-31
 ms.topic: overview
 ---
 
@@ -30,7 +30,9 @@ ms.topic: overview
 Azure、AWS、Google Cloud、GitHub、およびプロバイダーに依存しないすべてのシナリオについては、
 [リポジトリの README](../README.ja.md) を参照してください。
 
-## GitHub Copilot Agent Skills
+## コーディングエージェント
+
+モジュール、シナリオ、テスト、CI の設計ルールは [AGENTS.md](../AGENTS.md) にまとめています。
 
 VS Code のエージェントモードでは、自然文で依頼するかスキル名を指定します。
 

@@ -272,7 +272,7 @@ sh infra/modules/databricks/dashboards/tests/test_fixture_api.sh
 Fixture テストは既定のテストディレクトリ外に配置し、この runner でのみ選択します。
 ダミートークンは実際の資格情報ではなく、Azure Workspace に対しては使用しません。
 
-[test workflow](../../../.github/workflows/test.yml) の `test-databricks-mock` で
+[test workflow](../../../.github/workflows/test.yml) の `offline` job で
 native mock とローカル API fixture の両方を検証します。
 Azure login、Environment の承認、Secrets、実 Workspace の API 呼び出し、
 apply、destroy は使用しません。成功しても実際の Azure CLI 認証、
